@@ -2164,14 +2164,15 @@ section {
   border-top: 1px solid var(--color-border);
 }
 
-.archive-chip,
-.archive-note {
+.archive-note,
+.blog-archive-note {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
 }
 
-.archive-chip {
-  margin: var(--spacing-xs) 0 0 0;
+.blog-archive-note {
+  margin: 0 0 var(--spacing-xl) 0;
+  max-width: 65ch;
 }
 
 .blog-post-card.error {

@@ -7,6 +7,15 @@ permalink: /blog/index.html
 <section class="content-section-boxed content-section-top-margin" data-pagefind-body>
 <h1 class="section-title">Blog Posts</h1>
 <div class="section-underline"></div>
+{%- set newest = collections.allPosts[0] -%}
+{%- set oldest = collections.allPosts | last -%}
+{%- if collections.allPosts.length > 0 -%}
+<p class="blog-archive-note">
+  {{ collections.allPosts.length }} posts,
+  {{ oldest.date | date("yyyy") }} to {{ newest.date | date("yyyy") }}.
+  Archived, not current.
+</p>
+{%- endif -%}
 <div class="blog-post-list">
   {# PERFORMANCE: Pass loop index to reduce slug calculations #}
   {%- for post in collections.allPosts -%}

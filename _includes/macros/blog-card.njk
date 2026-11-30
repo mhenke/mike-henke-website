@@ -39,9 +39,6 @@
     <footer class="blog-post-meta">
         <meta itemprop="datePublished" content="{{ post.date | date('yyyy-MM-dd') }}">
         {{ publishDate(post.date) }}
-        {% if (post.date | date('yyyy')) | int < 2016 %}
-        <span class="archive-chip">Archived, not current</span>
-        {% endif %}
     </footer>
     
     {# PERFORMANCE: Minimal schema.org metadata #}
