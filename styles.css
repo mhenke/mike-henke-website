@@ -31,6 +31,14 @@
   font-display: swap;
   src: url("/assets/fonts/source-serif-4-italic-400.woff2") format("woff2");
 }
+/* Geist is a variable font (wght 100-900); self-hosted, latin subset. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/geist-latin-variable.woff2") format("woff2");
+}
 
 /* ==========================================================================
    CSS CUSTOM PROPERTIES & VARIABLES

@@ -3,6 +3,17 @@
  * Uses the Pagefind API directly to render custom HTML instead of PagefindUI
  */
 
+// Pagefind metadata is site-authored, but escape it all the same: a stray
+// quote or angle bracket in a title must not break the card markup.
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 // Initialize search when DOM is ready
 document.addEventListener("DOMContentLoaded", async () => {
   const searchContainer = document.getElementById("search");
@@ -11,14 +22,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  console.warn("Initializing custom Pagefind search...");
+  console.debug("Initializing custom Pagefind search...");
 
   // Initialize Pagefind
   await initializePagefind();
 
   async function initializePagefind() {
     try {
-      console.warn("Loading Pagefind...");
+      console.debug("Loading Pagefind...");
 
       // Import Pagefind dynamically
       const pagefind = await import("/pagefind/pagefind.js");
@@ -26,7 +37,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       // Store in window for global access
       window.pagefind = pagefind;
 
-      console.warn(
+      console.debug(
         "Pagefind loaded successfully, creating search interface...",
       );
       createSearchInterface();
@@ -43,9 +54,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   function createSearchInterface(hasError = false) {
     searchContainer.innerHTML = `
       <div class="search-input-wrapper">
-        <i class="fas fa-search search-input-icon" aria-hidden="true"></i>
+        <i class="ph ph-magnifying-glass search-input-icon" aria-hidden="true"></i>
         <input 
-          type="text" 
+          type="search" 
           id="search-input" 
           class="search-input" 
           placeholder="Search articles..."
@@ -55,8 +66,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         >
       </div>
       <div id="search-results-count" class="search-results-count" aria-live="polite"></div>
-      <div id="search-results" class="search-results" role="region" aria-live="polite">
-        ${hasError ? '<p class="search-message"><i class="fas fa-times-circle" aria-hidden="true"></i> Search is currently unavailable</p>' : ""}
+      <div id="search-results" class="search-results" role="region" aria-label="Search results">
+        ${hasError ? '<p class="search-message"><i class="ph ph-x-circle" aria-hidden="true"></i> Search is currently unavailable</p>' : ""}
       </div>
     `;
 
@@ -74,14 +85,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       const query = e.target.value.trim();
 
       if (query.length === 0) {
-        searchResults.innerHTML = "";
+        searchResults.replaceChildren();
         searchResultsCount.textContent = "";
         return;
       }
 
       if (query.length < 2) {
         searchResults.innerHTML =
-          '<p class="search-message"><i class="fas fa-info-circle" aria-hidden="true"></i> Type at least 2 characters to search...</p>';
+          '<p class="search-message"><i class="ph ph-info" aria-hidden="true"></i> Type at least 2 characters to search...</p>';
         searchResultsCount.textContent = "";
         return;
       }
@@ -102,7 +113,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
       searchResults.innerHTML =
-        '<p class="search-message"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Searching...</p>';
+        '<p class="search-message"><i class="ph ph-spinner ph-spin" aria-hidden="true"></i> Searching...</p>';
       searchResultsCount.textContent = "";
 
       // Check if Pagefind is available
@@ -115,7 +126,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (search.results.length === 0) {
         searchResults.innerHTML =
-          '<p class="search-message"><i class="fas fa-times-circle" aria-hidden="true"></i> No results found</p>';
+          '<p class="search-message"><i class="ph ph-x-circle" aria-hidden="true"></i> No results found</p>';
         searchResultsCount.textContent = '0 results for "' + query + '"';
         return;
       }
@@ -133,10 +144,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       console.error("Search error:", error);
       if (error.message.includes("Pagefind is not loaded")) {
         searchResults.innerHTML =
-          '<p class="search-message"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Search is loading. Please try again in a moment.</p>';
+          '<p class="search-message"><i class="ph ph-spinner ph-spin" aria-hidden="true"></i> Search is loading. Please try again in a moment.</p>';
       } else {
         searchResults.innerHTML =
-          '<p class="search-message"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Search failed. Please try again.</p>';
+          '<p class="search-message"><i class="ph ph-warning" aria-hidden="true"></i> Search failed. Please try again.</p>';
       }
       searchResultsCount.textContent = "";
     }
@@ -205,18 +216,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       <article class="blog-post-card" itemscope itemtype="https://schema.org/BlogPosting">
         <header>
           <h2 class="blog-post-title" itemprop="headline">
-            <a href="${url}" itemprop="url">${title}</a>
+            <a href="${escapeHtml(url)}" itemprop="url">${escapeHtml(title)}</a>
           </h2>
           ${categoryTags}
         </header>
         <div class="blog-post-excerpt" itemprop="description">
-          <p class="blog-post-excerpt">${excerpt}</p>
+          <p class="blog-post-excerpt">${escapeHtml(excerpt)}</p>
         </div>
         <footer class="blog-post-meta">
           <p class="blog-post-date">
             <em>Published on 
-              <time datetime="${date}" itemprop="datePublished" data-pagefind-meta="date">
-                ${formattedDate}
+              <time datetime="${escapeHtml(date)}" itemprop="datePublished" data-pagefind-meta="date">
+                ${escapeHtml(formattedDate)}
               </time>
             </em>
           </p>
@@ -353,7 +364,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const categoryElements = categories
       .map(
         (category) =>
-          `<a href="/category/${category.trim()}/" class="category-tag">${category}</a>`,
+          `<a href="/category/${escapeHtml(category.trim())}/" class="category-tag">${escapeHtml(category)}</a>`,
       )
       .join("");
 
@@ -365,7 +376,12 @@ document.addEventListener("DOMContentLoaded", async () => {
    */
   function formatDate(dateString) {
     try {
-      const date = new Date(dateString);
+      // Date-only strings parse as UTC midnight; append a local time so the
+      // displayed calendar date matches the source instead of shifting a day
+      // in negative UTC offsets.
+      const date = new Date(
+        dateString.length === 10 ? dateString + "T00:00:00" : dateString,
+      );
       return date.toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",

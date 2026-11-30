@@ -183,6 +183,18 @@ function escapeAttr(str) {
   const fences = content.match(codeFenceRegex) || [];
   const decodedParts = parts.map((part) =>
     part
+      // Legacy uploads are http://; the site is served over https, where mixed
+      // content is blocked. Upgrade media URLs in prose (code fences excluded).
+      .replace(/\bsrc=["']http:\/\//gi, 'src="https://')
+      .replace(/\bposter=["']http:\/\//gi, 'poster="https://')
+      // Content images are raw HTML; add lazy loading and async decode while
+      // keeping the width/height the source already provides (CLS).
+      .replace(/<img\b([^>]*)>/gi, (match, attrs) => {
+        let a = attrs.replace(/\/\s*$/, '').trim();
+        if (!/\bloading=/i.test(a)) a += ' loading="lazy"';
+        if (!/\bdecoding=/i.test(a)) a += ' decoding="async"';
+        return `<img ${a} />`;
+      })
       .replace(/&quot;/g, '"')
       .replace(/&#0?39;/g, "'")
       .replace(/&apos;/g, "'")

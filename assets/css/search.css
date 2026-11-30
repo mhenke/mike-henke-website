@@ -540,26 +540,36 @@
   }
 }
 
-/* Ensure search results fade in smoothly */
-.search-content .pagefind-ui__results .blog-post-card {
+/* Search results fade in, staggered by position. sibling-index() replaces the
+   per-child :nth-child delay rules; the :nth-child fallback stays gated so its
+   higher specificity cannot override sibling-index() in supporting browsers. */
+.search-content .search-results .blog-post-card {
   opacity: 0;
   animation: fadeInUp 0.3s ease-out forwards;
 }
 
-.search-content .pagefind-ui__results .blog-post-card:nth-child(1) {
-  animation-delay: 0.1s;
+@supports (animation-delay: calc(sibling-index() * 0.1s)) {
+  .search-content .search-results .blog-post-card {
+    animation-delay: calc(sibling-index() * 0.1s);
+  }
 }
-.search-content .pagefind-ui__results .blog-post-card:nth-child(2) {
-  animation-delay: 0.2s;
-}
-.search-content .pagefind-ui__results .blog-post-card:nth-child(3) {
-  animation-delay: 0.3s;
-}
-.search-content .pagefind-ui__results .blog-post-card:nth-child(4) {
-  animation-delay: 0.4s;
-}
-.search-content .pagefind-ui__results .blog-post-card:nth-child(5) {
-  animation-delay: 0.5s;
+
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+  .search-content .search-results .blog-post-card:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .search-content .search-results .blog-post-card:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .search-content .search-results .blog-post-card:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .search-content .search-results .blog-post-card:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .search-content .search-results .blog-post-card:nth-child(5) {
+    animation-delay: 0.5s;
+  }
 }
 
 @keyframes fadeInUp {
@@ -573,8 +583,19 @@
   }
 }
 
+/* Phosphor ships no spin utility; keep the search spinner moving. */
+.ph-spin {
+  animation: ph-spin 1s linear infinite;
+}
+
+@keyframes ph-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .search-content .pagefind-ui__results .blog-post-card {
+  .search-content .search-results .blog-post-card {
     opacity: 1;
     animation: none;
   }

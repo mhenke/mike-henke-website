@@ -14,6 +14,7 @@ pagefind/
 # Generated artifacts
 homepage-critique.png
 output/*.json
+output/posts/
 
 # Agent tools
 .impeccable/

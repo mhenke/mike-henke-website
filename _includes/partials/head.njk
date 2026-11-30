@@ -20,22 +20,13 @@
 <meta name="twitter:description" content="{{ description or 'Technical blog about web development by Mike Henke.' }}">
 {% endif %}
 
-<!-- PERFORMANCE: DNS prefetch for faster font loading -->
-<link rel="dns-prefetch" href="https://fonts.googleapis.com">
-<link rel="dns-prefetch" href="https://fonts.gstatic.com">
+<!-- PERFORMANCE: DNS prefetch for the one remaining third-party asset host -->
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-
-<!-- Preconnect to external domains -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <!-- PERFORMANCE: Preload the serif face used by every h1-h4 on the first screen.
      The 600 file is byte-identical to the 400 file, so only one is preloaded;
      the duplicate @font-face is left in place so nothing can lose its weights. -->
 <link rel="preload" href="/assets/fonts/source-serif-4-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-
-<!-- PERFORMANCE: Critical font loading only -->
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
 <!-- Phosphor Icons -->
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" crossorigin="anonymous">

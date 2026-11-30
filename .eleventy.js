@@ -150,23 +150,22 @@ module.exports = function (eleventyConfig) {
 
           // Ensure we always render the image tag properly
           const token_o = tokens[idx];
-          let aIndex = token_o.attrIndex("alt");
-          let alt = "";
 
-          if (aIndex >= 0) {
-            alt = token_o.attrs[aIndex][1] || "";
-          } else if (token_o.content) {
-            alt = token_o.content;
-          }
+          // Alt text as plain text (markdown-it's own image rule does this),
+          // so any inline markup inside the alt is stripped before escaping.
+          const alt = self.renderInlineAsText(
+            token_o.children || [],
+            options,
+            env,
+          );
+          token_o.attrSet("alt", alt);
+          token_o.attrSet("loading", "lazy");
+          token_o.attrSet("decoding", "async");
 
-          // Get the final src value safely
-          const finalSrc =
-            srcIndex >= 0 && token_o.attrs[srcIndex]
-              ? token_o.attrs[srcIndex][1]
-              : "";
-
-          // Return a proper HTML img tag
-          return `<img src="${finalSrc}" alt="${alt}" loading="lazy">`;
+          // renderToken escapes attribute values and keeps every attribute the
+          // source declared (width/height/class), so intrinsic dimensions
+          // survive and the browser can reserve space (CLS).
+          return self.renderToken(tokens, idx, options);
         } catch (renderError) {
           console.error(
             "⚠️ Warning: Error rendering image in markdown:",
