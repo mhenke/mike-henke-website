@@ -87,6 +87,17 @@ function normalizeContent(rawContent, slug) {
     .replace(/\r\n?/g, '\n')
     .replace(/\\+(\[|\])/g, '$1');
 
+  // Only posts with neither explicit breaks (<br>, <p>) nor blank-line
+  // paragraphs are walls that need newlines reconstructed into paragraphs.
+  // Code blocks are excluded from the check so their internal blank lines
+  // don't opt a wall out.
+  const proseCheck = content
+    .replace(/\[code[\s\S]*?\[\/code\]/gi, '')
+    .replace(/<pre\b[\s\S]*?<\/pre>/gi, '');
+  const reconstructParagraphs =
+    !/<br\b[^>]*>|<p[\s>]/i.test(proseCheck) &&
+    !/\n[ \t]*\n/.test(proseCheck);
+
   // Fix known WordPress data corruption: premature [/code] inside textarea attribute minimization example
   if (slug === 'jtidy-cfc-stand-alone-and-cfwheels-plugin-1') {
     content = content.replace('READ-ONLY[/code]</div>', 'READ-ONLY</div>');
@@ -234,12 +245,8 @@ function escapeAttr(str) {
   const codeFenceRegex = /```[\s\S]*?```|<pre\b[\s\S]*?<\/pre>/g;
   const parts = content.split(codeFenceRegex);
   const fences = content.match(codeFenceRegex) || [];
-  // Posts that already declare their own line breaks (<br>, <p>) keep them;
-  // only posts with no explicit break markup get paragraphs reconstructed
-  // from newlines. Everything else renders exactly as the author wrote it.
-  const hasExplicitBreaks = /<br\b[^>]*>|<p[\s>]/i.test(content);
   const decodedParts = parts.map((part) =>
-    (hasExplicitBreaks ? part : separateBlocks(part))
+    (reconstructParagraphs ? separateBlocks(part) : part)
       // Legacy uploads are http://; the site is served over https, where mixed
       // content is blocked. Upgrade media URLs in prose (code fences excluded).
       .replace(/\bsrc=["']http:\/\//gi, 'src="https://')
