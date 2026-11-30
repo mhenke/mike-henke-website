@@ -160,13 +160,13 @@ The palette reads as terminal-native: a dark IDE with syntax highlighting. Elect
 
 ### Named Rules
 
-**The Rarity Rule.** Cyan is a countable signal, not an area budget: at most one cyan *fill* per viewport fold, and cyan otherwise appears only on interactive affordances or state (focus rings, hover underlines, active markers). Area percentages are unfalsifiable in practice — attention cost is not proportional to pixel area against #181a1b. A reviewer checks the count, not a screenshot histogram.
+**The Rarity Rule.** Cyan is a countable signal, not an area budget: at most one cyan _fill_ per viewport fold, and cyan otherwise appears only on interactive affordances or state (focus rings, hover underlines, active markers). Area percentages are unfalsifiable in practice — attention cost is not proportional to pixel area against #181a1b. A reviewer checks the count, not a screenshot histogram.
 
 ## 3. Typography
 
 **Display Font:** Geist (with Arial, Helvetica, sans-serif fallback)
 **Body Font:** Geist (single family, weight contrast only)
-**Mono Font:** system monospace for code blocks only
+**Mono Font:** system monospace for code blocks and the nav brand prompt
 
 **Character:** Geometric sans with personality. Geist is not a training-data default — it has distinctive geometric construction that reads as engineered, not templated. Single-family with committed weight contrast (400 body, 500 medium, 600 semibold, 700 bold) is stronger than a timid display+body pair.
 
@@ -220,7 +220,7 @@ The system uses ambient shadows to create depth — surfaces appear to float abo
 
 ### Navigation
 
-**Archetype: N8 · Terminal command.** The nav is a shell prompt, not a link bar — the site's north star is "The Terminal Professional", so the chrome reads as a command line rather than a generic SaaS bar. The previous wordmark-plus-inline-links treatment was the recognised AI-nav fingerprint.
+**Archetype: N8 · Terminal command.** The brand is the shell prompt; the links are a plain mono link bar. The metaphor lives in `> mikehenke` — which keeps the north star without charging every nav item a decoding cost. The previous wordmark-plus-inline-links treatment was the recognised AI-nav fingerprint.
 
 - **Style:** Sticky navbar with backdrop-filter blur (10px). Steel gray at 95% opacity — feels like a terminal title bar.
 - **Brand:** A shell prompt. `>` renders in light gray, the name `mikehenke` in electric cyan, both in the mono stack (`--font-mono`), not Geist. It reads as a prompt, not a logo.
@@ -302,6 +302,7 @@ The career timeline is the page's **single** orchestrated entrance. The achievem
 - **Don't** use glassmorphism. The site is terminal-native, not glassy.
 - **Don't** use AI slop aesthetics: generic gradient heroes, stock photo beach/desk setups, "Hello I'm a Full Stack Developer" prose.
 - **Don't** use card grids with identical icon+heading+text patterns. Each card should earn its space. Exception: a single set of equivalent destinations (e.g. contact channels) may render as an inline list with icons, no per-item surface or hover lift — it is a list, not a card grid.
+- **Don't** repeat a collection-level status on every item. "Archived, not current" belongs once, above the list (`/blog/`), plus once on the item where a direct link can land mid-collection (the post page). 384 repeated labels is grammar, not information.
 - **Don't** use tiny uppercase tracked eyebrows above every section. One named kicker as brand system is voice; repeating it is AI grammar.
 - **Don't** use numbered section scaffolding (01 / 02 / 03). Numbers earn their place only in ordered sequences like the career timeline.
 - **Don't** pair cyan with purple or pink. The palette is cyan-on-near-black — no neon rainbow.
