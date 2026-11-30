@@ -3059,9 +3059,9 @@ section {
   justify-content: center;
   gap: var(--spacing-sm);
   margin: 0 auto var(--spacing-xl);
-  max-width: 65ch;
 }
 .topic-tag {
+  display: inline-block;
   font-family: var(--font-primary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -3069,13 +3069,16 @@ section {
   padding: var(--spacing-xs) var(--spacing-md);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--border-radius-pill);
+  text-decoration: none;
   transition:
     border-color var(--transition-normal),
     color var(--transition-normal);
 }
-.topic-tag:hover {
+.topic-tag:hover,
+.topic-tag:focus {
   border-color: var(--color-primary);
   color: var(--color-primary);
+  text-decoration: none;
 }
 .writing-cta {
   text-align: center;
