@@ -29,6 +29,25 @@ function cleanCodeSnippet(code) {
     .replace(/&apos;/g, "'");
 }
 
+// WordPress stores titles/excerpts HTML-entity-encoded (&#039;, &amp;, &#8217;).
+// Nunjucks then escapes the ampersand again, so the entity renders literally.
+// Decode to plain text at the ETL boundary; named entities first so
+// double-encoded values (&amp;#039;) resolve too.
+function decodeEntities(str) {
+  if (!str) return '';
+  return str
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) =>
+      String.fromCodePoint(parseInt(hex, 16)),
+    )
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
+}
+
 function normalizeContent(rawContent, slug) {
   if (!rawContent) return '';
 
@@ -219,7 +238,7 @@ for (const item of items) {
   const status = fieldEsc(item, 'wp:status');
   if (postType !== 'post' || status !== 'publish') continue;
 
-  const title = field(item, 'title') || fieldEsc(item, 'title');
+  const title = decodeEntities(field(item, 'title') || fieldEsc(item, 'title'));
   const dateRaw = fieldEsc(item, 'wp:post_date');
   const slug =
     fieldEsc(item, 'wp:post_name') ||
@@ -288,7 +307,7 @@ for (const item of items) {
   }
 
   if (excerpt) {
-    frontmatter.excerpt = excerpt;
+    frontmatter.excerpt = decodeEntities(excerpt);
   }
 
   const normalizedContent = normalizeContent(rawContent, slug);
