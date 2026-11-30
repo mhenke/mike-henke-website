@@ -234,8 +234,12 @@ function escapeAttr(str) {
   const codeFenceRegex = /```[\s\S]*?```|<pre\b[\s\S]*?<\/pre>/g;
   const parts = content.split(codeFenceRegex);
   const fences = content.match(codeFenceRegex) || [];
+  // Posts that already declare their own line breaks (<br>, <p>) keep them;
+  // only posts with no explicit break markup get paragraphs reconstructed
+  // from newlines. Everything else renders exactly as the author wrote it.
+  const hasExplicitBreaks = /<br\b[^>]*>|<p[\s>]/i.test(content);
   const decodedParts = parts.map((part) =>
-    separateBlocks(part)
+    (hasExplicitBreaks ? part : separateBlocks(part))
       // Legacy uploads are http://; the site is served over https, where mixed
       // content is blocked. Upgrade media URLs in prose (code fences excluded).
       .replace(/\bsrc=["']http:\/\//gi, 'src="https://')
