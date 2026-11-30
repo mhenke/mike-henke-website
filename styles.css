@@ -1871,7 +1871,7 @@ section {
 .contact-intro {
   text-align: left;
   max-width: 65ch;
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
 }
 
 .contact-intro p {
@@ -1882,17 +1882,18 @@ section {
 
 .contact-grid {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: var(--spacing-2xl);
   margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-xl);
   border-top: 1px solid var(--color-border);
 }
 
 .contact-item {
+  flex: 1 1 220px;
   display: flex;
-  align-items: center;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-lg) 0;
-  border-bottom: 1px solid var(--color-border);
+  align-items: flex-start;
+  gap: var(--spacing-md);
   min-width: 0;
 }
 
@@ -1910,9 +1911,9 @@ section {
 .contact-details {
   flex: 1;
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs) var(--spacing-lg);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
   min-width: 0;
 }
 
@@ -1982,6 +1983,22 @@ section {
 
 /* Contact Responsive Design */
 @media (max-width: 1023px) {
+  .contact-grid {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-item {
+    flex-basis: auto;
+    padding: var(--spacing-md) 0;
+    gap: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .contact-item:last-child {
+    border-bottom: none;
+  }
+
   .contact-details {
     flex-direction: column;
     gap: var(--spacing-xs);
@@ -1993,11 +2010,6 @@ section {
     white-space: normal;
     overflow: visible;
     text-overflow: unset;
-  }
-
-  .contact-item {
-    padding: var(--spacing-lg) 0;
-    gap: var(--spacing-md);
   }
 
   .contact-icon {
@@ -2012,8 +2024,6 @@ section {
 
 @media (max-width: 767px) {
   .contact-item {
-    padding: var(--spacing-lg) 0;
-    gap: var(--spacing-md);
     min-height: var(--touch-target);
   }
 
