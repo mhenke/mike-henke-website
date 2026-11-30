@@ -57,6 +57,27 @@ const posts = readdirSync(postsDir, { withFileTypes: true })
 results.details.build.totalSourcePosts = posts.length;
 assert(posts.length === 384, `Source posts count is 384 (found ${posts.length})`, 'build');
 
+// Frontmatter is plain text rendered through Nunjucks, which escapes the
+// ampersand again. An entity left encoded here renders literally on the page.
+const encodedFrontmatter = [];
+for (const slug of posts) {
+  const raw = readFileSync(join(postsDir, slug, 'index.md'), 'utf8');
+  const frontmatter = raw.split('---')[1] || '';
+  for (const line of frontmatter.split('\n')) {
+    if (
+      /^(title|excerpt):/.test(line) &&
+      /&(?:#\d+|#x[0-9a-f]+|amp|quot|lt|gt|nbsp|apos);/i.test(line)
+    ) {
+      encodedFrontmatter.push(`${slug}: ${line.trim()}`);
+    }
+  }
+}
+assert(
+  encodedFrontmatter.length === 0,
+  `No HTML entities left in frontmatter titles/excerpts (found ${encodedFrontmatter.length}${encodedFrontmatter.length ? ': ' + encodedFrontmatter.slice(0, 3).join(' | ') : ''})`,
+  'build'
+);
+
 // 2. Redirect Stubs Quality & Crawler Compatibility
 console.log('--- 2. Redirect Stubs Quality & Crawler Compatibility ---');
 let cfmStubCount = 0;

@@ -280,7 +280,7 @@ for (const item of items) {
   if (catMatches) {
     for (const cm of catMatches) {
       const m = cm.match(/<!\[CDATA\[([\s\S]*?)\]\]>/);
-      if (m) categories.push(m[1]);
+      if (m) categories.push(decodeEntities(m[1]));
     }
   }
 
