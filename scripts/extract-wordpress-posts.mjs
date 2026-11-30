@@ -68,17 +68,24 @@ function separateBlocks(part) {
         new RegExp(`(\\S)[ \\t]*\\n[ \\t]*(<(?:${BLOCK_OPEN})\\b)`, 'gi'),
         '$1\n\n$2'
       )
-      // A newline after sentence punctuation, followed by a capital, is a
-      // paragraph break. Mid-sentence hard wraps (lowercase next line) stay
-      // soft so they collapse to a space instead of a stray <br>.
-      .replace(/([.!?]["'\u201d\u2019)]?)[ \t]*\n[ \t]*(?=[A-Z"\u201c])/g, '$1\n\n')
+      // A newline after sentence punctuation, followed by a capital (possibly
+      // behind inline opening tags like <a>), is a paragraph break. Mid-sentence
+      // hard wraps start lowercase, and closing tags are not skipped, so they
+      // stay soft and collapse to a space.
+      .replace(
+        /([.!?]["'\u201d\u2019)]?)[ \t]*\n[ \t]*(?=(?:<(?![\/]|br\b)[^>]*>\s*)*[A-Z"\u201c])/g,
+        '$1\n\n'
+      )
   );
 }
 
 function normalizeContent(rawContent, slug) {
   if (!rawContent) return '';
 
-  let content = rawContent.replace(/\\+(\[|\])/g, '$1');
+  // Normalize CRLF/CR so the line-based rules below see a single \n.
+  let content = rawContent
+    .replace(/\r\n?/g, '\n')
+    .replace(/\\+(\[|\])/g, '$1');
 
   // Fix known WordPress data corruption: premature [/code] inside textarea attribute minimization example
   if (slug === 'jtidy-cfc-stand-alone-and-cfwheels-plugin-1') {
