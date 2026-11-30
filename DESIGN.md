@@ -121,7 +121,7 @@ The palette is electric cyan against near-black: the colors of a well-configured
 
 **Key Characteristics:**
 
-- Dark theme as professional default — not edgy, honest. Senior engineers work in dark terminals.
+- Dark theme as the default — senior engineers work in dark terminals. Light mode is deferred, not rejected: it would require re-deriving ~100 tokens and auditing the 16 literal hexes outside `:root`. `:root { color-scheme: dark; }` keeps UA chrome (scrollbars, autofill) consistent today.
 - Single decisive accent (electric cyan) used sparingly — its rarity is the point.
 - Ambient shadows create depth without decoration — surfaces float above the background.
 - Fluid clamp() spacing and typography throughout — no breakpoint chaos.
@@ -160,7 +160,7 @@ The palette reads as terminal-native: a dark IDE with syntax highlighting. Elect
 
 ### Named Rules
 
-**The Rarity Rule.** Electric cyan appears on ≤10% of any given screen. Its scarcity is what makes it read as decisive, not decorative. If cyan is everywhere, it's noise — not signal.
+**The Rarity Rule.** Cyan is a countable signal, not an area budget: at most one cyan *fill* per viewport fold, and cyan otherwise appears only on interactive affordances or state (focus rings, hover underlines, active markers). Area percentages are unfalsifiable in practice — attention cost is not proportional to pixel area against #181a1b. A reviewer checks the count, not a screenshot histogram.
 
 ## 3. Typography
 
@@ -224,8 +224,8 @@ The system uses ambient shadows to create depth — surfaces appear to float abo
 
 - **Style:** Sticky navbar with backdrop-filter blur (10px). Steel gray at 95% opacity — feels like a terminal title bar.
 - **Brand:** A shell prompt. `>` renders in light gray, the name `mikehenke` in electric cyan, both in the mono stack (`--font-mono`), not Geist. It reads as a prompt, not a logo.
-- **Links:** CLI flags in the mono stack — `--home --about --writing --career --contact --search`. Electric-cyan underline at 30% opacity, offset 3px; hover pushes the underline to full opacity. No pills, no hover bars, no centred cluster. Geist returns only inside the mobile drawer.
-- **Accessibility:** Each flag carries an `sr-only` plain-language label _before_ the visible flag text, so the accessible name reads `Home --home`. The visible text is part of the accessible name (WCAG 2.5.3 Label in Name).
+- **Links:** Plain text labels (Home, About, Writing, Career, Contact, Search) in the mono stack, matching the brand prompt's terminal voice without the `--flag` prefix. The brand prompt `> mikehenke` in mono carries the terminal metaphor on its own; the nav items stay readable. Electric-cyan underline at 30% opacity, offset 3px; hover pushes the underline to full opacity. No pills, no hover bars, no centred cluster. Geist returns only inside the mobile drawer.
+- **Accessibility:** Plain text labels are the accessible names (WCAG 2.5.3). No `sr-only` prefix needed.
 - **Breakpoint:** The flag treatment is desktop-only (`min-width: 1024px`). Below it the links are the mobile drawer's full-width touch rows, which keep drawer typography and layout.
 - **Mobile:** Slide-out menu from right, 280px wide, full viewport height with blur backdrop.
 - **Dropdown:** Positioned absolutely, steel gray background, appears below toggle with opacity/transform transition.
@@ -287,7 +287,7 @@ The career timeline is the page's **single** orchestrated entrance. The achievem
 ### Do:
 
 - **Do** use electric cyan sparingly — the rarity rule. It should feel like a signal, not a flood.
-- **Do** keep the dark theme. It's professional default, not aesthetic choice.
+- **Do** keep the dark theme as the default. Light mode is deferred (token re-derivation + hex audit), not rejected. `color-scheme: dark` keeps UA chrome consistent.
 - **Do** use Geist at multiple weights. The single-family-with-weight-contrast approach is intentional.
 - **Do** use ambient shadows at rest. Cards should float, not sit.
 - **Do** respect reduced motion. Every animation has a instant/crossfade fallback.
@@ -301,7 +301,7 @@ The career timeline is the page's **single** orchestrated entrance. The achievem
 - **Don't** use border-left as a colored stripe on cards or blockquotes. Full borders or background tints, not side stripes.
 - **Don't** use glassmorphism. The site is terminal-native, not glassy.
 - **Don't** use AI slop aesthetics: generic gradient heroes, stock photo beach/desk setups, "Hello I'm a Full Stack Developer" prose.
-- **Don't** use card grids with identical icon+heading+text patterns. Each card should earn its space.
+- **Don't** use card grids with identical icon+heading+text patterns. Each card should earn its space. Exception: a single set of equivalent destinations (e.g. contact channels) may render as an inline list with icons, no per-item surface or hover lift — it is a list, not a card grid.
 - **Don't** use tiny uppercase tracked eyebrows above every section. One named kicker as brand system is voice; repeating it is AI grammar.
 - **Don't** use numbered section scaffolding (01 / 02 / 03). Numbers earn their place only in ordered sequences like the career timeline.
 - **Don't** pair cyan with purple or pink. The palette is cyan-on-near-black — no neon rainbow.

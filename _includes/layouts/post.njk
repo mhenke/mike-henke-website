@@ -11,6 +11,12 @@
             {% import "macros/category-tags.njk" as categoryMacros %}
             {{ categoryMacros.categoryTags(categories) }}
         </header>
+        {% if (date | date("yyyy")) | int < 2016 %}
+        <p class="archive-note" role="note">
+            Archived post from {{ date | date("yyyy") }}. Written during my ColdFusion era;
+            kept for reference, not current practice.
+        </p>
+        {% endif %}
         
         <div>
             {{ content | safe }}
