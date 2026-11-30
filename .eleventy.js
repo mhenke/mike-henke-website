@@ -115,9 +115,6 @@ module.exports = function (eleventyConfig) {
   // Markdown image processing - modify markdown-it to handle image paths
   eleventyConfig.amendLibrary("md", function (mdLib) {
     try {
-      // WordPress export separates paragraphs with newlines, not blank lines
-      // or <p> tags. Without this the whole body renders as one paragraph.
-      mdLib.set({ breaks: true });
       // Override the default image renderer
       const defaultImageRenderer =
         mdLib.renderer.rules.image ||

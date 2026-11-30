@@ -58,15 +58,21 @@ const BLOCK_OPEN =
   'h[1-6]|p|div|table|ul|ol|blockquote|pre|figure|section|article|hr';
 
 function separateBlocks(part) {
-  return part
-    .replace(
-      new RegExp(`(<\\/(?:${BLOCK_CLOSE})>)\\s*(?=\\S)`, 'gi'),
-      '$1\n\n'
-    )
-    .replace(
-      new RegExp(`(\\S)[ \\t]*\\n[ \\t]*(<(?:${BLOCK_OPEN})\\b)`, 'gi'),
-      '$1\n\n$2'
-    );
+  return (
+    part
+      .replace(
+        new RegExp(`(<\\/(?:${BLOCK_CLOSE})>)\\s*(?=\\S)`, 'gi'),
+        '$1\n\n'
+      )
+      .replace(
+        new RegExp(`(\\S)[ \\t]*\\n[ \\t]*(<(?:${BLOCK_OPEN})\\b)`, 'gi'),
+        '$1\n\n$2'
+      )
+      // A newline after sentence punctuation, followed by a capital, is a
+      // paragraph break. Mid-sentence hard wraps (lowercase next line) stay
+      // soft so they collapse to a space instead of a stray <br>.
+      .replace(/([.!?]["'\u201d\u2019)]?)[ \t]*\n[ \t]*(?=[A-Z"\u201c])/g, '$1\n\n')
+  );
 }
 
 function normalizeContent(rawContent, slug) {
