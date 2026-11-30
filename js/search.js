@@ -22,24 +22,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  console.debug("Initializing custom Pagefind search...");
-
   // Initialize Pagefind
   await initializePagefind();
 
   async function initializePagefind() {
     try {
-      console.debug("Loading Pagefind...");
-
       // Import Pagefind dynamically
       const pagefind = await import("/pagefind/pagefind.js");
 
       // Store in window for global access
       window.pagefind = pagefind;
 
-      console.debug(
-        "Pagefind loaded successfully, creating search interface...",
-      );
       createSearchInterface();
     } catch (error) {
       console.error("Failed to load Pagefind:", error);

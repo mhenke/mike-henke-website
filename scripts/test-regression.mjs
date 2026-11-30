@@ -168,7 +168,7 @@ for (const slug of posts) {
       // Verify code block components
       assert(content.includes('<div class="code-header">'), `Code block in ${slug} has .code-header`, 'codeBlocks');
       assert(content.includes('class="code-language"'), `Code block in ${slug} has .code-language`, 'codeBlocks');
-      assert(content.includes('class="code-copy" onclick="copyCode(this)"'), `Code block in ${slug} has copy button`, 'codeBlocks');
+      assert(content.includes('class="code-copy" aria-label="Copy code"'), `Code block in ${slug} has copy button`, 'codeBlocks');
       assert(content.includes('<pre class="line-numbers"><code class="language-'), `Code block in ${slug} has pre code syntax`, 'codeBlocks');
     }
   } else {

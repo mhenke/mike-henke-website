@@ -157,6 +157,15 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     var dropdownToggles = document.querySelectorAll(".dropdown-toggle");
+
+    function closeDropdown(toggle) {
+      var dropdown = toggle.closest(".nav-dropdown");
+      if (!dropdown) return;
+      toggle.setAttribute("aria-expanded", "false");
+      var menu = dropdown.querySelector(".dropdown-menu");
+      if (menu) menu.classList.remove("show");
+    }
+
     dropdownToggles.forEach(function (toggle) {
       var dropdown = toggle.closest(".nav-dropdown");
       var menu = dropdown.querySelector(".dropdown-menu");
@@ -166,44 +175,11 @@ window.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         var isExpanded = toggle.getAttribute("aria-expanded") === "true";
         dropdownToggles.forEach(function (other) {
-          if (other !== toggle) {
-            other.setAttribute("aria-expanded", "false");
-            var m = other
-              .closest(".nav-dropdown")
-              .querySelector(".dropdown-menu");
-            if (m) m.classList.remove("show");
-          }
+          if (other !== toggle) closeDropdown(other);
         });
-        if (isExpanded) {
-          toggle.setAttribute("aria-expanded", "false");
-          menu.classList.remove("show");
-        } else {
-          toggle.setAttribute("aria-expanded", "true");
-          menu.classList.add("show");
-        }
+        toggle.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+        menu.classList.toggle("show", !isExpanded);
       });
-
-      document.addEventListener("click", function (e) {
-        if (!dropdown.contains(e.target)) {
-          toggle.setAttribute("aria-expanded", "false");
-          menu.classList.remove("show");
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && menu.classList.contains("show")) {
-          toggle.setAttribute("aria-expanded", "false");
-          menu.classList.remove("show");
-          toggle.focus();
-        }
-      });
-
-      if (navToggle) {
-        navToggle.addEventListener("click", function () {
-          toggle.setAttribute("aria-expanded", "false");
-          menu.classList.remove("show");
-        });
-      }
 
       var dropdownLinks = menu.querySelectorAll("a");
       dropdownLinks.forEach(function (link) {
@@ -214,6 +190,31 @@ window.addEventListener("DOMContentLoaded", () => {
         });
       });
     });
+
+    // One pair of document listeners for every dropdown, not one pair per
+    // dropdown; they used to stack every time a toggle was initialised.
+    document.addEventListener("click", function (e) {
+      dropdownToggles.forEach(function (toggle) {
+        var dropdown = toggle.closest(".nav-dropdown");
+        if (!dropdown || !dropdown.contains(e.target)) closeDropdown(toggle);
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      dropdownToggles.forEach(function (toggle) {
+        if (toggle.getAttribute("aria-expanded") === "true") {
+          closeDropdown(toggle);
+          toggle.focus();
+        }
+      });
+    });
+
+    if (navToggle) {
+      navToggle.addEventListener("click", function () {
+        dropdownToggles.forEach(closeDropdown);
+      });
+    }
   }
 
   var progressBars = document.querySelectorAll(".progress-bar[data-width]");
@@ -290,7 +291,13 @@ window.addEventListener("DOMContentLoaded", () => {
   // meant the page never settled.
 });
 
-window.copyCode = function (button) {
+// Delegated so the copy button needs no inline handler (CSP-friendly).
+document.addEventListener("click", function (event) {
+  var button = event.target.closest(".code-copy");
+  if (button) copyCode(button);
+});
+
+function copyCode(button) {
   var codeBlock = button.closest(".code-block");
   if (!codeBlock) return;
   var code = codeBlock.querySelector("code");
@@ -303,7 +310,7 @@ window.copyCode = function (button) {
   } else {
     fallbackCopy(text, button);
   }
-};
+}
 
 function fallbackCopy(text, button) {
   var ta = document.createElement("textarea");
