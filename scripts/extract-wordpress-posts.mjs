@@ -48,6 +48,27 @@ function decodeEntities(str) {
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
 }
 
+// WordPress stores paragraphs as single newlines with no blank line and no <p>
+// wrapper. markdown-it keeps an HTML block open until a blank line, so every
+// line after a <h2>/<div>/<table> is swallowed into one raw block. Separate
+// block-level tags with blank lines so following prose becomes paragraphs.
+const BLOCK_CLOSE =
+  'h[1-6]|p|div|table|thead|tbody|tr|td|th|ul|ol|li|blockquote|pre|figure|figcaption|section|article|header|footer|nav|aside|address|dl|dt|dd';
+const BLOCK_OPEN =
+  'h[1-6]|p|div|table|ul|ol|blockquote|pre|figure|section|article|hr';
+
+function separateBlocks(part) {
+  return part
+    .replace(
+      new RegExp(`(<\\/(?:${BLOCK_CLOSE})>)\\s*(?=\\S)`, 'gi'),
+      '$1\n\n'
+    )
+    .replace(
+      new RegExp(`(\\S)[ \\t]*\\n[ \\t]*(<(?:${BLOCK_OPEN})\\b)`, 'gi'),
+      '$1\n\n$2'
+    );
+}
+
 function normalizeContent(rawContent, slug) {
   if (!rawContent) return '';
 
@@ -196,12 +217,12 @@ function escapeAttr(str) {
     `![$1](/blog/${slug}/images/$2)`
   );
 
-  // 7. HTML entity decoding in prose (preserve code fences)
-  const codeFenceRegex = /```[\s\S]*?```/g;
+  // 7. HTML entity decoding in prose (preserve code fences and <pre> blocks)
+  const codeFenceRegex = /```[\s\S]*?```|<pre\b[\s\S]*?<\/pre>/g;
   const parts = content.split(codeFenceRegex);
   const fences = content.match(codeFenceRegex) || [];
   const decodedParts = parts.map((part) =>
-    part
+    separateBlocks(part)
       // Legacy uploads are http://; the site is served over https, where mixed
       // content is blocked. Upgrade media URLs in prose (code fences excluded).
       .replace(/\bsrc=["']http:\/\//gi, 'src="https://')
