@@ -67,6 +67,11 @@ module.exports = function (eleventyConfig) {
     return category.trim();
   });
 
+  // Percent-encode a path for use in XML sitemaps (category URLs contain spaces)
+  eleventyConfig.addFilter("encodePath", function (path) {
+    return encodeURI(path);
+  });
+
   // absoluteUrl filter
   eleventyConfig.addFilter("absoluteUrl", function (url, base) {
     try {
@@ -216,7 +221,7 @@ module.exports = function (eleventyConfig) {
         return `<div class="code-block">
   <div class="code-header">
     <span class="code-language" aria-hidden="true">${displayLang}</span>
-    <button class="code-copy" onclick="copyCode(this)" aria-label="Copy code">
+    <button class="code-copy" aria-label="Copy code">
       <i class="ph ph-copy" aria-hidden="true"></i>
     </button>
   </div>
