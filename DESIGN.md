@@ -226,7 +226,7 @@ The system uses ambient shadows to create depth — surfaces appear to float abo
 - **Brand:** A shell prompt. `>` renders in light gray, the name `mikehenke` in electric cyan, both in the mono stack (`--font-mono`), not Geist. It reads as a prompt, not a logo.
 - **Links:** Plain text labels (Home, About, Writing, Career, Contact, Search) in the mono stack, matching the brand prompt's terminal voice without the `--flag` prefix. The brand prompt `> mikehenke` in mono carries the terminal metaphor on its own; the nav items stay readable. Electric-cyan underline at 30% opacity, offset 3px; hover pushes the underline to full opacity. No pills, no hover bars, no centred cluster. Geist returns only inside the mobile drawer.
 - **Accessibility:** Plain text labels are the accessible names (WCAG 2.5.3). No `sr-only` prefix needed.
-- **Breakpoint:** The flag treatment is desktop-only (`min-width: 1024px`). Below it the links are the mobile drawer's full-width touch rows, which keep drawer typography and layout.
+- **Breakpoint:** The text-label treatment is desktop-only (`min-width: 1024px`). Below it the links are the mobile drawer's full-width touch rows, which keep drawer typography and layout.
 - **Mobile:** Slide-out menu from right, 280px wide, full viewport height with blur backdrop.
 - **Dropdown:** Positioned absolutely, steel gray background, appears below toggle with opacity/transform transition.
 

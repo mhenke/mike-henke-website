@@ -83,6 +83,14 @@ window.addEventListener("DOMContentLoaded", () => {
       releaseTrap = trapFocus(navLinks);
     }
 
+    // Registered once at setup: a close whose transition never ends (reduced
+    // motion) used to leave a fresh listener attached on every cycle.
+    navLinks.addEventListener("transitionend", function (event) {
+      if (event.target !== navLinks || event.propertyName !== "transform")
+        return;
+      if (!drawerIsOpen()) navLinks.classList.remove("mounted");
+    });
+
     function closeMobileMenu() {
       if (!drawerIsOpen()) return;
       navLinks.classList.remove("active");
@@ -91,16 +99,9 @@ window.addEventListener("DOMContentLoaded", () => {
       // Unmount after the slide-out finishes. The timeout is the fallback for
       // reduced motion (no transition => no transitionend) and for a close
       // that never had an open transition to end.
-      const unmountDrawer = () => {
+      setTimeout(function () {
         if (!drawerIsOpen()) navLinks.classList.remove("mounted");
-      };
-      navLinks.addEventListener("transitionend", function onEnd(event) {
-        if (event.target !== navLinks || event.propertyName !== "transform")
-          return;
-        navLinks.removeEventListener("transitionend", onEnd);
-        unmountDrawer();
-      });
-      setTimeout(unmountDrawer, 550);
+      }, 550);
       if (navOverlay) navOverlay.classList.remove("active");
       document.body.classList.remove("nav-open");
       if (releaseTrap) {

@@ -49,7 +49,7 @@ Eleventy 3.1.6 static site · Nunjucks templates · 385 migrated WordPress posts
 
 - **Never add a root-level file without checking `.eleventyignore`.** The default failure mode of this repo is publishing internal context to production.
 - Never hardcode secrets, tokens, or credentials. The site has no secrets and needs none.
-- Third-party embeds (Disqus, Prism, Phosphor, Google Fonts) are the only external origins. Don't add a new one without flagging it.
+- Third-party embeds (Disqus, Prism, Phosphor) are the only external origins; fonts are self-hosted. Don't add a new origin without flagging it.
 - Flag any change to `.eleventyignore` explicitly in review — it is the one file whose mistakes reach the public internet.
 
 ## Agent-Specific Instructions
