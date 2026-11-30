@@ -275,11 +275,14 @@ eleventyExcludeFromCollections: false
     <a
       href="{{ '/assets/resume.pdf' | url }}"
       class="btn btn-primary"
-      download
+      target="_blank"
+      rel="noopener"
       aria-describedby="resume-btn-desc"
       >View My Resume</a
     >
-    <span id="resume-btn-desc" class="sr-only">Download PDF resume file</span>
+    <span id="resume-btn-desc" class="sr-only"
+      >Opens the PDF resume in a new tab</span
+    >
   </div>
 </section>
 

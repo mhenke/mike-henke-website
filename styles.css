@@ -1021,6 +1021,13 @@ section {
   transition: var(--transition-interactive);
 }
 
+/* Buttons are standalone affordances: no in-prose hover underline. */
+.btn,
+.btn:hover,
+.btn:focus {
+  text-decoration: none;
+}
+
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--color-background);
@@ -1031,7 +1038,7 @@ section {
 .btn-primary:focus {
   background-color: var(--color-primary-dark);
   border-color: var(--color-primary-dark);
-  color: var(--color-text);
+  color: var(--color-background);
   transform: var(--hover-lift);
   box-shadow: var(--shadow-lg);
 }
@@ -1045,13 +1052,19 @@ section {
 .btn-outline:hover,
 .btn-outline:focus {
   background-color: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-background);
+}
+
+/* Press feedback: drop the hover lift so the click registers physically. */
+.btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
 }
 
 .button-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--spacing-lg);
   margin-top: var(--spacing-2xl);
   width: 100%;
@@ -1296,7 +1309,7 @@ section {
   grid-area: buttons;
   display: flex;
   gap: var(--spacing-md);
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
   width: 100%;
@@ -1852,13 +1865,13 @@ section {
    ========================================================================== */
 
 .contact-content {
-  max-width: calc(var(--max-width-content) - var(--spacing-3xl));
-  margin: 0 auto;
+  margin: 0;
 }
 
 .contact-intro {
-  text-align: center;
-  margin-bottom: var(--spacing-md);
+  text-align: left;
+  max-width: 65ch;
+  margin-bottom: var(--spacing-xl);
 }
 
 .contact-intro p {
@@ -1870,32 +1883,36 @@ section {
 .contact-grid {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-xl);
+  margin-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
 }
 
 .contact-item {
   display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-md);
-  padding: var(--spacing-sm) 0;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1px solid var(--color-border);
   min-width: 0;
 }
 
 .contact-icon {
   flex-shrink: 0;
-  width: calc(var(--icon-size) + var(--spacing-xs));
-  height: calc(var(--icon-size) + var(--spacing-xs));
+  width: var(--icon-size);
+  height: var(--icon-size);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-primary);
-  border-radius: 50%;
   font-size: var(--font-size-lg);
 }
 
 .contact-details {
   flex: 1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-lg);
   min-width: 0;
 }
 
@@ -1903,11 +1920,9 @@ section {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
   color: var(--color-text);
-  margin: 0 0 var(--spacing-sm) 0;
+  margin: 0;
   letter-spacing: var(--letter-spacing-subtle);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .contact-details address {
@@ -1966,17 +1981,10 @@ section {
 }
 
 /* Contact Responsive Design */
-@media (max-width: 1200px) {
-  .contact-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-lg);
-  }
-}
-
 @media (max-width: 1023px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
+  .contact-details {
+    flex-direction: column;
+    gap: var(--spacing-xs);
   }
 
   .contact-details h3,
@@ -1988,14 +1996,13 @@ section {
   }
 
   .contact-item {
-    padding: var(--spacing-lg);
+    padding: var(--spacing-lg) 0;
     gap: var(--spacing-md);
   }
 
   .contact-icon {
     width: calc(var(--icon-size) - var(--spacing-xs));
     height: calc(var(--icon-size) - var(--spacing-xs));
-    font-size: var(--font-size-sm);
   }
 
   .contact-intro {
@@ -2005,7 +2012,7 @@ section {
 
 @media (max-width: 767px) {
   .contact-item {
-    padding: var(--spacing-lg);
+    padding: var(--spacing-lg) 0;
     gap: var(--spacing-md);
     min-height: var(--touch-target);
   }
@@ -3029,9 +3036,9 @@ section {
 .section-subtitle {
   color: var(--color-text);
   font-size: var(--font-size-base);
-  text-align: center;
+  text-align: left;
   max-width: 65ch;
-  margin: 0 auto var(--spacing-xl);
+  margin: 0 0 var(--spacing-xl);
   line-height: 1.7;
 }
 
@@ -3039,9 +3046,9 @@ section {
 .writing-topics {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--spacing-sm);
-  margin: 0 auto var(--spacing-xl);
+  margin: 0 0 var(--spacing-xl);
   max-width: 65ch;
 }
 .topic-tag {
@@ -3061,7 +3068,7 @@ section {
   color: var(--color-primary);
 }
 .writing-cta {
-  text-align: center;
+  text-align: left;
 }
 
 /* Education & Certifications grid */
