@@ -57,6 +57,35 @@ const BLOCK_CLOSE =
 const BLOCK_OPEN =
   'h[1-6]|p|div|table|ul|ol|blockquote|pre|figure|section|article|hr';
 
+// WordPress's visual editor marked section headings with styled spans instead
+// of heading tags. Promote only the unambiguous ones: numbered sections in a
+// font-size:medium span, and a standalone bold 15px label. Inline labels
+// ("Title:", "@name") stay as they are.
+function promoteHeadings(part) {
+  return part
+    .replace(
+      /<span style="font-size:\s*medium;?">([\s\S]*?)<\/span>(?:<span style="font-size:\s*medium;?">([\s\S]*?)<\/span>)?/gi,
+      (match, first, second) => {
+        const text = (first + ' ' + (second || ''))
+          .replace(/<br\s*\/?>/gi, ' ')
+          .replace(/<[^>]+>/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return /^\d+\.\s/.test(text) ? `<h2>${text}</h2>` : match;
+      }
+    )
+    .replace(
+      /(^|\n)[ \t]*<span style="font-size:\s*15px;\s*font-weight:\s*bold;?\s*">([\s\S]*?)<\/span>[ \t]*(?=\n|$)/gi,
+      (match, prefix, inner) => {
+        const text = inner
+          .replace(/<[^>]+>/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return text && !text.startsWith('@') ? `${prefix}<h2>${text}</h2>` : match;
+      }
+    );
+}
+
 function separateBlocks(part) {
   return (
     part
@@ -235,7 +264,7 @@ function escapeAttr(str) {
   const parts = content.split(codeFenceRegex);
   const fences = content.match(codeFenceRegex) || [];
   const decodedParts = parts.map((part) =>
-    separateBlocks(part)
+    separateBlocks(promoteHeadings(part))
       // Legacy uploads are http://; the site is served over https, where mixed
       // content is blocked. Upgrade media URLs in prose (code fences excluded).
       .replace(/\bsrc=["']http:\/\//gi, 'src="https://')
