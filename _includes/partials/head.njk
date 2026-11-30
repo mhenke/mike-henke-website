@@ -2,6 +2,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://unpkg.com https://mikehenke.disqus.com https://*.disqus.com https://*.disquscdn.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://*.disquscdn.com; img-src 'self' https: data:; font-src 'self' https://cdnjs.cloudflare.com https://unpkg.com https://*.disquscdn.com; connect-src 'self' https://mikehenke.disqus.com https://*.disqus.com https://*.disquscdn.com; frame-src https://disqus.com https://*.disqus.com https://www.youtube.com https://youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self';">
+<!-- Set the reveal pre-state before first paint. If this runs late (as it did
+     from the deferred handler) the page flashes: visible, then hidden, then in.
+     With JS blocked the class never lands, so content stays visible. -->
+<script>document.documentElement.classList.add("js-animate");</script>
 
 {# SEO & Social Meta Tags #}
 <title>{{ title if title else 'Mike Henke - Senior Software Engineer & Technical Leader' }}</title>
@@ -24,10 +28,10 @@
 <!-- PERFORMANCE: DNS prefetch for the one remaining third-party asset host -->
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 
-<!-- PERFORMANCE: Preload the serif face used by every h1-h4 on the first screen.
-     The 600 file is byte-identical to the 400 file, so only one is preloaded;
-     the duplicate @font-face is left in place so nothing can lose its weights. -->
+<!-- PERFORMANCE: Preload the two above-the-fold variable fonts. Source Serif 4
+     is one file for weights 200-900; Geist covers the body at 100-900. -->
 <link rel="preload" href="/assets/fonts/source-serif-4-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- Phosphor Icons -->
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" crossorigin="anonymous">

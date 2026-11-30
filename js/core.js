@@ -281,15 +281,10 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Every scroll reveal on the site (timeline, achievement list, contact cards)
-  // hides its pre-state behind .js-animate. Set it once, up front and
-  // unconditionally: a blocked or failed script must leave content visible, and
-  // one missing selector must never be able to blank a section.
-  document.documentElement.classList.add("js-animate");
-
-  // The career timeline is the page's one orchestrated entrance. The achievement
-  // list and contact cards are static content — three separate scroll reveals
-  // meant the page never settled.
+  // .js-animate is set by an inline script in <head> before first paint. If it
+  // ran here instead, the page would paint visible, then hide, then reveal.
+  // The career timeline is the page's one orchestrated entrance; the achievement
+  // list and contact list are static content.
 });
 
 // Delegated so the copy button needs no inline handler (CSP-friendly).

@@ -10,19 +10,14 @@
    ========================================================================== */
 
 /* Source Serif 4 — Latin subset, 3 weights */
+/* Source Serif 4 is a variable font (wght 200-900, opsz 8-60). One file covers
+   every weight, so the old 400/600 split was the same bytes downloaded twice. */
 @font-face {
   font-family: "Source Serif 4";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 900;
   font-display: swap;
   src: url("/assets/fonts/source-serif-4-normal-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Source Serif 4";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/source-serif-4-normal-600.woff2") format("woff2");
 }
 @font-face {
   font-family: "Source Serif 4";
@@ -38,6 +33,25 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/assets/fonts/geist-latin-variable.woff2") format("woff2");
+}
+
+/* Metric-compatible fallbacks. Same ascent/descent and average width as the
+   webfonts (measured from the font files), so the swap does not reflow text. */
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 95.7%;
+  ascent-override: 103.6%;
+  descent-override: 33.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 102.4%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
 }
 
 /* ==========================================================================
@@ -91,8 +105,9 @@
   --shadow-nav-drawer: rgba(0, 0, 0, 0.3);
 
   /* Typography */
-  --font-display: "Source Serif 4", "Georgia", serif;
-  --font-primary: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif;
+  --font-primary:
+    "Geist", "Geist Fallback", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
