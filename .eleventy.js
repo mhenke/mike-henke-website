@@ -11,6 +11,11 @@ const { URL } = require("url");
  */
 
 module.exports = function (eleventyConfig) {
+  // output/posts/ is generated build output and gitignored, but Eleventy skips
+  // anything listed in .gitignore by default. Keep reading it (node_modules and
+  // the output dir stay excluded on their own).
+  eleventyConfig.setUseGitIgnore(false);
+
   // Environment detection - simplified to dev/prod only
   const isProduction = process.env.NODE_ENV === "production";
   const isDevelopment = !isProduction;
