@@ -33,8 +33,8 @@
 <link rel="preload" href="/assets/fonts/source-serif-4-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- Phosphor Icons -->
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" crossorigin="anonymous">
+<!-- Phosphor Icons (self-hosted subset: only the glyphs actually used) -->
+<link rel="stylesheet" href="{{ '/assets/css/icons.css' | url }}">
 
 <!-- PERFORMANCE: Load syntax highlighting only on blog pages -->
 {% if layout == 'layouts/post.njk' or (page.inputPath and page.inputPath.includes('output/posts/')) %}

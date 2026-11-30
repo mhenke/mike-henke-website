@@ -1,0 +1,84 @@
+/* Self-hosted subset of Phosphor Icons (regular weight).
+   Only the glyphs actually used on the site are included (~3 KB). */
+@font-face {
+  font-family: "Phosphor";
+  src: url("/assets/fonts/phosphor-subset.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph::before {
+  display: inline-block;
+}
+
+.ph.ph-arrow-up:before {
+  content: "\e08e";
+}
+.ph.ph-article:before {
+  content: "\e0a8";
+}
+.ph.ph-briefcase:before {
+  content: "\e0ee";
+}
+.ph.ph-caret-down:before {
+  content: "\e136";
+}
+.ph.ph-chalkboard:before {
+  content: "\e5fc";
+}
+.ph.ph-copy:before {
+  content: "\e1ca";
+}
+.ph.ph-envelope:before {
+  content: "\e214";
+}
+.ph.ph-gear:before {
+  content: "\e270";
+}
+.ph.ph-github-logo:before {
+  content: "\e576";
+}
+.ph.ph-house:before {
+  content: "\e2c2";
+}
+.ph.ph-linkedin-logo:before {
+  content: "\e2ee";
+}
+.ph.ph-list:before {
+  content: "\e2f0";
+}
+.ph.ph-magnifying-glass:before {
+  content: "\e30c";
+}
+.ph.ph-megaphone:before {
+  content: "\e324";
+}
+.ph.ph-newspaper:before {
+  content: "\e344";
+}
+.ph.ph-rocket:before {
+  content: "\e3fc";
+}
+.ph.ph-shield-check:before {
+  content: "\e40c";
+}
+.ph.ph-user:before {
+  content: "\e4c2";
+}
+.ph.ph-x:before {
+  content: "\e4f6";
+}
