@@ -1882,11 +1882,6 @@ section {
   min-width: 0;
 }
 
-.contact-item:hover {
-  /* No card surface: contact channels are one set of equivalent destinations,
-     not parallel "features". Hover affordance lives on the link itself. */
-}
-
 .contact-icon {
   flex-shrink: 0;
   width: calc(var(--icon-size) + var(--spacing-xs));
@@ -1894,16 +1889,9 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-primary);
+  color: var(--color-primary);
   border-radius: 50%;
-  color: var(--color-surface);
   font-size: var(--font-size-lg);
-  transition: var(--transition-interactive);
-}
-
-.contact-item:hover .contact-icon {
-  transform: var(--hover-scale-rotate);
-  box-shadow: var(--shadow-accent-sm);
 }
 
 .contact-details {
@@ -2174,6 +2162,16 @@ section {
   margin-top: var(--spacing-md);
   padding-top: var(--spacing-md);
   border-top: 1px solid var(--color-border);
+}
+
+.archive-chip,
+.archive-note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.archive-chip {
+  margin: var(--spacing-xs) 0 0 0;
 }
 
 .blog-post-card.error {

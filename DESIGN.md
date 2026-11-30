@@ -271,7 +271,7 @@ Section headings are **left-aligned**, matching the hero. Centred headings in ev
 
 ### Scroll Motion
 
-The career timeline is the page's **single** orchestrated entrance. The achievement list and contact cards are static content — three separate scroll reveals meant the page never settled.
+The career timeline is the page's **single** orchestrated entrance. The achievement list and contact list are static content — three separate scroll reveals meant the page never settled.
 
 - Hidden pre-states are gated behind `.js-animate`, added once and unconditionally, so a blocked or failed script leaves content visible instead of blanking a section.
 - `--animation-duration-reveal: 0.5s` with `--ease-out-quart`. Sibling stagger caps at 0.4s.
