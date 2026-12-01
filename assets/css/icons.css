@@ -37,6 +37,12 @@
 .ph.ph-caret-down:before {
   content: "\e136";
 }
+.ph.ph-caret-left:before {
+  content: "\e138";
+}
+.ph.ph-caret-right:before {
+  content: "\e13a";
+}
 .ph.ph-chalkboard:before {
   content: "\e5fc";
 }

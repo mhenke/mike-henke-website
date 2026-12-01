@@ -409,6 +409,57 @@ module.exports = function (eleventyConfig) {
     });
   });
 
+  eleventyConfig.addCollection("categoryPages", function (collectionApi) {
+    const POSTS_PER_PAGE = 24;
+    const allPosts = collectionApi.getFilteredByGlob([
+      "posts/*.md",
+      "output/posts/*/index.md",
+    ]);
+    const grouped = {};
+
+    allPosts.forEach(function (post) {
+      if (!post.data.categories) return;
+      post.data.categories.forEach(function (category) {
+        const slug = category.trim();
+        if (!grouped[slug]) grouped[slug] = { name: category, posts: [] };
+        grouped[slug].posts.push(post);
+      });
+    });
+
+    // One page per chunk of posts, so a 273-post category does not ship a
+    // 51 KB listing. Page 1 keeps the existing /category/<slug>/ URL.
+    const pages = [];
+    Object.keys(grouped).forEach(function (slug) {
+      const category = grouped[slug];
+      category.posts.sort(
+        (a, b) => new Date(b.data.date) - new Date(a.data.date),
+      );
+      const totalPages = Math.max(
+        1,
+        Math.ceil(category.posts.length / POSTS_PER_PAGE),
+      );
+      for (let i = 0; i < totalPages; i++) {
+        const pagePath = (n) =>
+          n === 0 ? `/category/${slug}/` : `/category/${slug}/page/${n + 1}/`;
+        pages.push({
+          slug: slug,
+          name: category.name,
+          posts: category.posts.slice(
+            i * POSTS_PER_PAGE,
+            (i + 1) * POSTS_PER_PAGE,
+          ),
+          pageNumber: i,
+          totalPages: totalPages,
+          totalPosts: category.posts.length,
+          previousUrl: i > 0 ? pagePath(i - 1) : null,
+          nextUrl: i + 1 < totalPages ? pagePath(i + 1) : null,
+        });
+      }
+    });
+
+    return pages;
+  });
+
   // Category collections for filtering
   eleventyConfig.addCollection("allCategories", function (collectionApi) {
     const categorySet = new Set();

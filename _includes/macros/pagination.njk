@@ -1,0 +1,25 @@
+{% macro pager(previousUrl, nextUrl, pageNumber, totalPages) %}
+{%- if totalPages > 1 -%}
+<nav class="blog-pager" aria-label="Pagination">
+  <ul class="blog-pager-list">
+    {%- if previousUrl %}
+    <li>
+      <a href="{{ previousUrl | url }}" class="blog-pager-link" rel="prev">
+        <i class="ph ph-caret-left" aria-hidden="true"></i>
+        <span>Previous</span>
+      </a>
+    </li>
+    {%- endif %}
+    <li class="blog-pager-status">Page {{ pageNumber + 1 }} of {{ totalPages }}</li>
+    {%- if nextUrl %}
+    <li>
+      <a href="{{ nextUrl | url }}" class="blog-pager-link" rel="next">
+        <span>Next</span>
+        <i class="ph ph-caret-right" aria-hidden="true"></i>
+      </a>
+    </li>
+    {%- endif %}
+  </ul>
+</nav>
+{%- endif -%}
+{% endmacro %}

@@ -1,30 +1,30 @@
 ---
-pagination:
-  data: collections.postsByCategory
-  size: 1
-  addAllPagesToCollections: true
-permalink: "/category/{{ pagination.items[0] }}/index.html"
 layout: layouts/base.njk
+pagination:
+  data: collections.categoryPages
+  size: 1
+  alias: categoryPage
+  addAllPagesToCollections: true
+permalink: "/category/{{ categoryPage.slug }}/{% if categoryPage.pageNumber > 0 %}page/{{ categoryPage.pageNumber + 1 }}/{% endif %}index.html"
 eleventyComputed:
-  title: "{{ collections.postsByCategory[pagination.items[0]].name }} Posts"
+  title: "{% if categoryPage.pageNumber > 0 %}{{ categoryPage.name }} Posts — Page {{ categoryPage.pageNumber + 1 }}{% else %}{{ categoryPage.name }} Posts{% endif %}"
 ---
 {% from "macros/blog-card.njk" import blogCard %}
-{# PERFORMANCE: Cache category data to avoid repeated lookups #}
-{% set categoryData = collections.postsByCategory[pagination.items[0]] %}
-<section class="content-section-boxed content-section-top-margin" data-pagefind-body>
-    <h1 class="section-title">Posts in "{{ categoryData.name }}"</h1>
-    <div class="section-underline"></div>
-    
-    <h2 class="category-post-count-header">{{ categoryData.posts.length }} post{% if categoryData.posts.length != 1 %}s{% endif %} in {{ categoryData.name }}</h2>
-    
+{% from "macros/pagination.njk" import pager %}
+<section class="content-section-boxed content-section-top-margin">
+    <h1 class="section-title">Posts in "{{ categoryPage.name }}"</h1>
+    <div class="section-underline" aria-hidden="true"></div>
+
+    <h2 class="category-post-count-header">{{ categoryPage.totalPosts }} post{% if categoryPage.totalPosts != 1 %}s{% endif %} in {{ categoryPage.name }}</h2>
+
     <p class="category-page-back-link">
         <a href="{{ '/blog' | url }}" class="category-page-back-link">← Back to All Posts</a>
     </p>
-    
+
     <div class="blog-post-list">
-        {# PERFORMANCE: Pass loop index to reduce slug calculations #}
-        {%- for post in categoryData.posts -%}
+        {%- for post in categoryPage.posts -%}
             {{ blogCard(post, loop.index0) }}
         {%- endfor -%}
     </div>
+    {{ pager(categoryPage.previousUrl, categoryPage.nextUrl, categoryPage.pageNumber, categoryPage.totalPages) }}
 </section>

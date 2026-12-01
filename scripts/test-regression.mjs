@@ -57,6 +57,32 @@ const posts = readdirSync(postsDir, { withFileTypes: true })
 results.details.build.totalSourcePosts = posts.length;
 assert(posts.length === 384, `Source posts count is 384 (found ${posts.length})`, 'build');
 
+// Pagination must not lose posts: every published source post has to appear on
+// exactly one blog listing page. A silent off-by-one here would hide content.
+const blogPages = ['blog/index.html'];
+for (let i = 2; ; i++) {
+  const p = join(siteDir, 'blog', 'page', String(i), 'index.html');
+  if (!existsSync(p)) break;
+  blogPages.push(join('blog', 'page', String(i), 'index.html'));
+}
+const listedPostUrls = new Set();
+for (const rel of blogPages) {
+  const html = readFileSync(join(siteDir, rel), 'utf8');
+  for (const m of html.matchAll(/class="blog-post-title"[^>]*><a href="([^"]+)"/g)) {
+    listedPostUrls.add(m[1]);
+  }
+}
+assert(
+  listedPostUrls.size === posts.length,
+  `All ${posts.length} posts appear across ${blogPages.length} blog pages (found ${listedPostUrls.size})`,
+  'build'
+);
+assert(
+  blogPages.length < 30,
+  `Blog index is paginated (${blogPages.length} pages, expected under 30)`,
+  'build'
+);
+
 // Frontmatter is plain text rendered through Nunjucks, which escapes the
 // ampersand again. An entity left encoded here renders literally on the page.
 const encodedFrontmatter = [];
