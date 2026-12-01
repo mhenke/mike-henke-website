@@ -286,6 +286,14 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets"); // Assets folder including images
   eleventyConfig.addPassthroughCopy("js"); // JavaScript files for search functionality
 
+  // Collapse the indentation Nunjucks leaves between tags. On the 384-card blog
+  // index that is ~215 KB of raw whitespace (~5 KB gzipped) that no one reads.
+  // Only whitespace between tags is touched; text content is left alone.
+  eleventyConfig.addTransform("collapseWhitespace", function (content) {
+    if (!this.page?.outputPath?.endsWith(".html")) return content;
+    return content.replace(/>\s+</g, "><");
+  });
+
   // Copy WordPress post images to their new locations
   const fs = require("fs");
   const path = require("path");
